@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Assistant AI</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Vanilla CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar or info card -->
+        <aside class="info-sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">🎙️</div>
+                <h2>Voice Assistant</h2>
+                <span class="badge">V1.0</span>
+            </div>
+            <div class="info-content">
+                <p>An intelligent hands-free chatbot. You can either speak your commands or type them below.</p>
+                <div class="instructions-card">
+                    <h4>Available Commands:</h4>
+                    <ul>
+                        <li><span class="cmd-chip">hello</span> &mdash; Greet the bot</li>
+                        <li><span class="cmd-chip">how are you</span> &mdash; Check status</li>
+                        <li><span class="cmd-chip">what is your name</span> &mdash; Check identity</li>
+                        <li><span class="cmd-chip">exit</span> &mdash; End the session</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="indicator-dot pulse"></span>
+                    <span id="backend-status">Checking connection...</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main chat interface -->
+        <main class="chat-main">
+            <header class="chat-header">
+                <div class="header-info">
+                    <h1>Active Session</h1>
+                    <p>Microphone &amp; Text Interface</p>
+                </div>
+                <div class="header-actions">
+                    <label class="toggle-container">
+                        <span class="toggle-label">Voice Feedback</span>
+                        <input type="checkbox" id="voice-feedback-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </header>
+
+            <!-- Chat bubbles screen -->
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-bubble">
+                        <div class="message-text">Hello! I am your AI Voice Assistant. Click the microphone button below or type a message to start!</div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Speech Wave and Status Panel -->
+            <div class="voice-status-panel">
+                <div class="audio-waves" id="audio-waves">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+                <div class="status-text" id="status-text"></div>
+                <div class="instruction-text">Click the microphone to speak...</div>
+            </div>
+
+            <!-- Footer input controls -->
+            <footer class="chat-footer">
+                <div class="controls-wrapper">
+                    <!-- Mic Button -->
+                    <button class="mic-button" id="mic-button" title="Hold/Click to speak">
+                        <svg class="mic-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" x2="12" y1="19" y2="22"></line>
+                        </svg>
+                    </button>
+
+                    <!-- Upload Audio Button -->
+                    <button class="upload-button" id="upload-button" type="button" title="Upload Audio File from PC">
+                        <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                        </svg>
+                    </button>
+                    <input type="file" id="audio-file-input" accept="audio/*" style="display: none;">
+
+                    <!-- Text input bar -->
+                    <form class="text-input-form" id="text-input-form">
+                        <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off">
+                        <button type="submit" class="send-button" id="send-button">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" x2="11" y1="2" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Vanilla Javascript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
