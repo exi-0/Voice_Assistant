@@ -16,6 +16,7 @@ import speech_recognition as sr
 from dotenv import load_dotenv
 import pyttsx3
 import re
+import google.generativeai as genai
 
 # Load environment variables if needed
 load_dotenv()
@@ -25,7 +26,7 @@ load_dotenv()
 # ==========================================================
 SAMPLE_RATE = 44100
 DURATION = 5
-INPUT_FILE = "input.wav"
+INPUT_FILE = "input.wav" 
 
 # ==========================================================
 # Task 1: Record Audio
@@ -85,6 +86,31 @@ def speech_to_text(filename=INPUT_FILE):
 # ==========================================================
 # Task 3: Bot Logic
 # ==========================================================
+def generate_gemini_fallback(prompt):
+    """
+    Generates a response using Google Gemini API as a fallback when rules don't match.
+    """
+    google_key = os.getenv("GOOGLE_API_KEY")
+    if not google_key:
+        print("Google API Key not found in environment. Skipping Gemini fallback.")
+        return None
+    try:
+        genai.configure(api_key=google_key)
+        system_instruction = (
+            "You are a helpful voice assistant. Provide a brief, conversational, and direct response. "
+            "Avoid markdown formatting, headers, or bullet points since this text will be read aloud. "
+            "Keep it short (1-3 sentences) unless the user explicitly asks for a long form response like a poem, story, or detailed list."
+        )
+        model = genai.GenerativeModel(
+            model_name="gemini-2.5-flash",
+            system_instruction=system_instruction
+        )
+        response = model.generate_content(prompt)
+        return response.text.strip()
+    except Exception as e:
+        print(f"Gemini API fallback error: {e}")
+        return None
+
 def generate_response(text):
     """Generates a response based on the recognized text (case-insensitive)."""
     cleaned = text.lower().strip()
@@ -102,6 +128,9 @@ def generate_response(text):
     elif 'what is your name' in cleaned_nopunc or 'whats your name' in cleaned_nopunc:
         return "I'm your voice assistant."
     else:
+        gemini_response = generate_gemini_fallback(text)
+        if gemini_response:
+            return gemini_response
         return "Sorry, I don't understand."
 
 # ==========================================================

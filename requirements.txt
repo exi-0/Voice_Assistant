@@ -1,0 +1,13 @@
+# Voice Assistant Core Dependencies
+sounddevice>=0.4.6
+scipy>=1.9.0
+SpeechRecognition>=3.10.0
+pyttsx3>=2.90
+
+# Optional Web Interface & Advanced Features (Flask, OpenAI Whisper, Gemini, ElevenLabs)
+Flask>=3.0.0
+flask-cors>=4.0.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+openai>=1.0.0
+google-generativeai>=0.8.0

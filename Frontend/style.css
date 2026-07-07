@@ -590,6 +590,76 @@ body {
     background: rgba(255, 255, 255, 0.15);
 }
 
+/* Voice Cloning Controls */
+.clone-button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.clone-button:hover {
+    color: var(--accent-color);
+    background: rgba(255, 255, 255, 0.05);
+    transform: scale(1.05);
+}
+
+.clone-button.cloned {
+    color: var(--accent-color);
+    background: rgba(217, 70, 239, 0.1);
+    box-shadow: 0 0 10px rgba(217, 70, 239, 0.2);
+}
+
+.voice-model-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.status-dot-mini {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-dot-mini.gray {
+    background-color: #64748b;
+}
+
+.status-dot-mini.green {
+    background-color: var(--success-color);
+    box-shadow: 0 0 8px var(--success-color);
+}
+
+.clear-voice-btn {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.2s, border 0.2s;
+    margin-left: 8px;
+}
+
+.clear-voice-btn:hover {
+    background: rgba(239, 68, 68, 0.3);
+    border: 1px solid var(--danger-color);
+    color: #fee2e2;
+}
+
 /* Responsive adjustment */
 @media(max-width: 768px) {
     .app-container {

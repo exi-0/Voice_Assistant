@@ -1,458 +1,88 @@
-# 🎙️ Voice Assistant (Microphone → Speech-to-Text → Text-to-Speech)
+# 🎙️ Simple Voice Assistant in Python
 
-A Python-based Voice Assistant that records audio from the microphone, converts speech into text using AI Speech-to-Text (OpenAI Whisper or Google Gemini), generates an intelligent response, converts the response into speech using ElevenLabs Text-to-Speech, and plays the audio response through a modern web interface.
+A modular command-line Voice Assistant in Python that records audio from the microphone, converts speech into text, generates response messages based on matching patterns, and plays the responses back as spoken audio.
 
-The application includes a **Flask backend API** and a **responsive frontend** with microphone and text input support.
+This project was built to satisfy all requirements of the Voice Assistant coding assessment.
 
 ---
 
 ## 🚀 Features
 
-- 🎤 Record voice from microphone
-- 📝 Speech-to-Text (STT)
-  - OpenAI Whisper API
-  - Google Gemini API (Fallback)
-- 🤖 Simple AI Bot Logic
-- 🔊 Text-to-Speech (TTS)
-  - ElevenLabs API
-- 💬 Text Chat Support
-- 🌐 Flask REST API
-- 🎨 Modern Responsive Frontend
-- 🔄 Continuous conversation until user exits
-- 🛡️ Exception Handling
-- 📂 Temporary audio upload management
-- ⚡ Fast API responses
+1. **Task 1: Record Audio**
+   - Records audio from the microphone for exactly **5 seconds** using `sounddevice`.
+   - Saves the recording as a raw WAV file named `input.wav`.
+2. **Task 2: Speech-to-Text**
+   - Transcribes the audio file `input.wav` using Google Speech Recognition (free, no API key required).
+   - Displays the recognized text on the console.
+3. **Task 3: Bot Logic**
+   - Matches user inputs case-insensitively and returns the following responses:
+     - `"hello"` ➔ `"Hello! How can I help you?"`
+     - `"how are you"` ➔ `"I'm doing well. Thanks for asking!"`
+     - `"what is your name"` ➔ `"I'm your voice assistant."`
+     - `"exit"` ➔ `"Goodbye!"`
+     - *Anything else* ➔ `"Sorry, I don't understand."`
+4. **Task 4: Text-to-Speech**
+   - Synthesizes the generated bot response to speech using `pyttsx3`.
+   - Plays the audio output immediately.
+5. **Task 5: Loop & Code Quality**
+   - Runs in a continuous loop until the user says "exit".
+   - Structured into clean, modular functions with robust exception handling and clean code practices.
 
 ---
 
-# Project Structure
+## 🛠️ Installation & Setup
 
-```
-Voice-Assistant/
-│
-├── Backend/
-│   ├── app.py
-│   ├── requirements.txt
-│   ├── .env
-│   └── temp_uploads/
-│
-├── Frontend/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-│
-├── README.md
-└── .gitignore
-```
+### 1. Prerequisites
+Ensure you have **Python 3.8+** installed on your system.
 
----
+### 2. Create and Activate Virtual Environment
+Navigate to the project root directory:
 
-# Workflow
-
-```
-Microphone
-      │
-      ▼
-Record Audio
-      │
-      ▼
-Speech-to-Text
-(OpenAI Whisper /
-Google Gemini)
-      │
-      ▼
-Recognized Text
-      │
-      ▼
-Bot Logic
-      │
-      ▼
-Generate Response
-      │
-      ▼
-ElevenLabs TTS
-      │
-      ▼
-Play Audio Response
-      │
-      ▼
-Repeat until "exit"
-```
-
----
-
-# Functional Requirements
-
-## Task 1 – Record Audio
-
-- Record audio from microphone
-- Recording duration: **5 seconds**
-- Save recording as:
-
-```
-input.wav
-```
-
-Libraries used
-
-- sounddevice
-- scipy
-
----
-
-## Task 2 – Speech-to-Text
-
-Converts recorded speech into text using
-
-- OpenAI Whisper API
-- Google Gemini API (Fallback)
-
-The recognized text is displayed in the interface and console.
-
-Example
-
-```
-User:
-Hello
-```
-
----
-
-## Task 3 – Bot Logic
-
-The assistant supports simple case-insensitive responses.
-
-| User Input | Bot Response |
-|------------|-------------|
-| hello | Hello! How can I help you? |
-| how are you | I'm doing well. Thanks for asking! |
-| what is your name | I'm your voice assistant. |
-| exit | Goodbye! |
-| anything else | Sorry, I don't understand. |
-
----
-
-## Task 4 – Text-to-Speech
-
-Bot responses are converted into speech using
-
-- ElevenLabs API
-
-The generated MP3 audio is returned to the frontend and played automatically.
-
----
-
-## Task 5 – Code Quality
-
-The project follows
-
-- Modular functions
-- Clean folder structure
-- Proper exception handling
-- Meaningful variable names
-- REST API architecture
-
----
-
-# Technologies Used
-
-## Backend
-
-- Python
-- Flask
-- Flask-CORS
-- OpenAI Whisper API
-- Google Gemini API
-- ElevenLabs API
-- python-dotenv
-
-## Frontend
-
-- HTML5
-- CSS3
-- JavaScript
-
----
-
-# Installation
-
-## 1. Clone Repository
-
-```bash
-git clone https://github.com/your-username/Voice-Assistant.git
-
-cd Voice-Assistant
-```
-
----
-
-## 2. Create Virtual Environment
-
-Windows
-
+**Windows (Command Prompt / PowerShell):**
 ```bash
 python -m venv venv
-
 venv\Scripts\activate
 ```
 
-Linux / macOS
-
+**Linux / macOS:**
 ```bash
 python3 -m venv venv
-
 source venv/bin/activate
 ```
 
----
-
-## 3. Install Dependencies
-
+### 3. Install Dependencies
+Run the following command to install the required libraries:
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
-# Environment Variables
-
-Create a file named
-
-```
-Backend/.env
-```
-
-Example
-
-```env
-OPENAI_API_KEY=YOUR_OPENAI_KEY
-
-GOOGLE_API_KEY=YOUR_GEMINI_KEY
-
-ELEVENLABS_API_KEY=YOUR_ELEVENLABS_KEY
-
-VOICE_ID=21m00Tcm4TlvDq8ikWAM
-```
-
-Only **one Speech-to-Text API** is required.
-
-Priority
-
-```
-OpenAI Whisper
-
-↓
-
-Google Gemini
-```
+> [!NOTE]
+> On Linux systems, `sounddevice` and `pyttsx3` may require system-level dependencies.
+> - For sounddevice/PortAudio: `sudo apt-get install libportaudio2`
+> - For pyttsx3/espeak: `sudo apt-get install espeak`
 
 ---
 
-# Running the Application
+## play_or_run How to Run the Application
 
-Move to Backend
-
-```bash
-cd Backend
-```
-
-Start Flask server
-
+Start the CLI Voice Assistant:
 ```bash
 python app.py
 ```
 
-Server
-
-```
-http://127.0.0.1:5000
-```
-
-Open the browser
-
-```
-http://127.0.0.1:5000
-```
+### Expected Execution Flow
+1. The terminal displays standard options and prompts: `[Record] Speak now...`
+2. Speak one of the commands (e.g. "Hello" or "How are you").
+3. After 5 seconds, the application stops recording and saves `input.wav`.
+4. The application prints your recognized input to the console.
+5. The assistant prints the bot's response and speaks it aloud.
+6. If you said "exit", the assistant speaks "Goodbye!" and terminates. Otherwise, it prompts you again.
 
 ---
 
-# API Endpoints
-
-## Chat API
-
-```
-POST /api/chat
-```
-
-Request
-
-```json
-{
-    "message":"hello"
-}
-```
-
-Response
-
-```json
-{
-    "status":"success",
-    "message":"hello",
-    "response":"Hello! How can I help you?",
-    "audio":"Base64EncodedMP3"
-}
-```
-
----
-
-## Upload Audio API
-
-```
-POST /api/upload-audio
-```
-
-Form Data
-
-```
-file = audio.wav
-```
-
-Returns
-
-```json
-{
-    "status":"success",
-    "message":"Recognized Speech",
-    "response":"Bot Response",
-    "audio":"Base64EncodedMP3"
-}
-```
-
----
-
-# Expected Flow
-
-```
-Start Application
-
-        │
-
-        ▼
-
-Record Audio
-
-        │
-
-        ▼
-
-Speech-to-Text
-
-        │
-
-        ▼
-
-Display Recognized Text
-
-        │
-
-        ▼
-
-Generate Bot Response
-
-        │
-
-        ▼
-
-Text-to-Speech
-
-        │
-
-        ▼
-
-Play Audio
-
-        │
-
-        ▼
-
-User says Exit?
-
-       │
-   Yes │ No
-       │
-       ▼
-
-Terminate
-```
-
----
-
-# Sample Conversation
-
-```
-You:
-Hello
-
-Assistant:
-Hello! How can I help you?
-```
-
-```
-You:
-How are you?
-
-Assistant:
-I'm doing well. Thanks for asking!
-```
-
-```
-You:
-What is your name?
-
-Assistant:
-I'm your voice assistant.
-```
-
-```
-You:
-Exit
-
-Assistant:
-Goodbye!
-```
-
----
-
-# Deliverables
-
-- Python Source Code
-- Flask Backend
-- Frontend UI
-- requirements.txt
-- README.md
-- .gitignore
-
----
-
-# Future Improvements
-
-- Continuous real-time listening
-- Wake word detection
-- ChatGPT integration
-- Multi-language support
-- Conversation history
-- Voice selection
-- Offline Speech Recognition
-- User authentication
-- Streaming responses
-- Docker deployment
-
----
-
-# Author
-
-**Mukesh Kumar**
-
-B.Tech (Electronics & Communication Engineering)
-
-Python • Flask • AI • Speech Recognition • Generative AI
+## 📁 Repository Structure
+- [app.py](file:///c:/Users/Mukesh/Desktop/WorkSpace/Experiment/Voice_Assestant_AI/app.py): The primary Voice Assistant CLI script.
+- [requirements.txt](file:///c:/Users/Mukesh/Desktop/WorkSpace/Experiment/Voice_Assestant_AI/requirements.txt): List of Python library dependencies.
+- [readme.md](file:///c:/Users/Mukesh/Desktop/WorkSpace/Experiment/Voice_Assestant_AI/readme.md): Project installation and usage instructions.
+- `Backend/`: Contains the Flask API backend (an advanced version of the assistant).
+- `Frontend/`: Contains the browser-based chat interface (an advanced version of the assistant).
